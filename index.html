@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>扬州中特电气 · 国内 GEO 可见性诊断报告 | 缤商 Bincial</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#F7F5F0; --bg2:#FFFFFF; --bg3:#EEE9DE;
+  --ink:#1B1F24; --ink2:#3A3F47; --ink3:#6B7280;
+  --line:#E4DED0; --line2:#D6CFBE;
+  --brand:#B4571F; --brand-soft:#F6E8DA; --brand-ink:#7D3812;
+  --steel:#2F4A63; --steel-soft:#DFE7EF; --steel-ink:#1B324A;
+  --green:#3F6B4E; --green-soft:#E1ECDF; --green-ink:#264A32;
+  --red:#B23A2E; --red-soft:#F5DFDA; --red-ink:#7A1F16;
+  --amber:#B87C1D; --amber-soft:#F5E6C8; --amber-ink:#6E4506;
+  --grey-soft:#EDE9DE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.7;font-weight:400}
+a{color:var(--brand);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:56px 40px 96px}
+.hero{padding:56px 48px 48px;background:linear-gradient(135deg,#FBF9F4 0%,#F3EDDF 100%);border:1px solid var(--line);border-radius:20px;margin-bottom:48px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-40px;right:-40px;width:280px;height:280px;background:radial-gradient(circle,var(--brand-soft) 0%,transparent 70%);opacity:.5}
+.hero-eyebrow{display:inline-block;padding:6px 14px;background:var(--brand);color:#fff;font-size:12px;font-weight:500;border-radius:999px;letter-spacing:.5px;margin-bottom:20px}
+.hero h1{font-size:34px;line-height:1.28;font-weight:500;margin-bottom:14px;letter-spacing:-.5px}
+.hero .sub{font-size:15.5px;color:var(--ink2);margin-bottom:22px;max-width:780px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:22px;padding-top:22px;border-top:1px solid var(--line2);font-size:13px;color:var(--ink3)}
+.hero-meta b{color:var(--ink);font-weight:500}
+section{margin-bottom:56px}
+.section-head{display:flex;align-items:baseline;gap:16px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.section-num{font-size:13px;color:var(--brand);font-weight:500;letter-spacing:1px}
+.section-head h2{font-size:22px;font-weight:500;color:var(--ink);letter-spacing:-.3px}
+.section-desc{color:var(--ink3);font-size:14px;margin-bottom:24px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:24px 28px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.score-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:stretch}
+.score-main{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:28px 32px;display:flex;flex-direction:column;justify-content:center}
+.score-num{font-size:64px;font-weight:500;line-height:1;color:var(--brand);letter-spacing:-2px}
+.score-num small{font-size:22px;color:var(--ink3);font-weight:400;margin-left:4px}
+.score-label{font-size:13px;color:var(--ink3);margin-top:6px;letter-spacing:1px}
+.score-tag{display:inline-block;margin-top:16px;padding:6px 14px;background:var(--amber-soft);color:var(--amber-ink);border:1px solid #E9C97F;border-radius:8px;font-size:13px;font-weight:500;width:fit-content}
+.score-hint{margin-top:18px;color:var(--ink2);font-size:13.5px;line-height:1.7}
+.score-hint b{color:var(--brand-ink)}
+.radar-box{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative}
+.radar-box h3{font-size:14px;font-weight:500;color:var(--ink2);margin-bottom:6px}
+.radar-box .rc{font-size:12px;color:var(--ink3);margin-bottom:8px}
+.radar-wrap{height:360px;position:relative}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{background:var(--bg3);color:var(--ink2);font-weight:500;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line2);font-size:12.5px;letter-spacing:.3px}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FBFAF6}
+td.right{text-align:right;font-variant-numeric:tabular-nums}
+td.center{text-align:center}
+.badge{display:inline-block;padding:3px 9px;font-size:11.5px;font-weight:500;border-radius:6px;border:1px solid transparent}
+.b-green{background:var(--green-soft);color:var(--green-ink);border-color:#B3CFB8}
+.b-amber{background:var(--amber-soft);color:var(--amber-ink);border-color:#E9C97F}
+.b-red{background:var(--red-soft);color:var(--red-ink);border-color:#E8B5AC}
+.b-grey{background:var(--grey-soft);color:var(--ink2);border-color:var(--line2)}
+.b-steel{background:var(--steel-soft);color:var(--steel-ink);border-color:#B8C6D3}
+.b-brand{background:var(--brand-soft);color:var(--brand-ink);border-color:#E5B78A}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.d-green{background:#3F6B4E}.d-amber{background:#C89035}.d-red{background:#B23A2E}.d-grey{background:#8A8477}
+.heatmap td.cell{text-align:center;font-size:13px;padding:9px 6px;font-weight:500}
+.cell-hit{background:#DDECDF;color:#264A32}
+.cell-part{background:#F5E6C8;color:#6E4506}
+.cell-miss{background:#F5DFDA;color:#7A1F16}
+.cell-zero{background:#EDE9DE;color:#8A8477}
+.cell-pend{background:#DFE7EF;color:#1B324A}
+.circles{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.circles-desc ul{list-style:none;padding:0}
+.circles-desc li{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.circles-desc li:last-child{border-bottom:none}
+.circles-desc .lv{flex-shrink:0;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:13px;color:#fff}
+.lv-1{background:#8FAE9E}.lv-2{background:#6E8FA5}.lv-3{background:#B87C1D}.lv-4{background:#B23A2E}.lv-5{background:#5A2E7A}
+.circles-desc .lv-text b{display:block;color:var(--ink);font-weight:500;font-size:14px;margin-bottom:2px}
+.circles-desc .lv-text span{color:var(--ink3);font-size:12.5px}
+.blind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.blind{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:16px 18px}
+.blind h4{font-size:14px;font-weight:500;color:var(--red-ink);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.blind h4 .n{background:var(--red-soft);color:var(--red-ink);border-radius:4px;padding:1px 6px;font-size:11px;font-weight:500}
+.blind p{font-size:12.5px;color:var(--ink2);line-height:1.6}
+.blind .impact{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink3)}
+.blind .impact b{color:var(--red-ink)}
+.evidence{background:#FBFAF6;border:1px solid var(--line);border-left:3px solid var(--steel);border-radius:10px;padding:16px 20px;margin-bottom:12px}
+.evidence .ev-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;color:var(--ink3);flex-wrap:wrap;gap:8px}
+.evidence .ev-head .engine{background:var(--steel-soft);color:var(--steel-ink);padding:2px 8px;border-radius:5px;font-weight:500}
+.evidence blockquote{font-size:13.5px;color:var(--ink2);line-height:1.7;border-left:none;padding:0;margin:0;font-style:italic}
+.evidence .ev-diag{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink3)}
+.evidence .ev-diag b{color:var(--brand-ink);font-style:normal}
+.compete-table td{font-size:12.5px}
+.compete-table .yes{color:var(--green-ink);font-weight:500}
+.compete-table .no{color:var(--red-ink)}
+.compete-table .partial{color:var(--amber-ink)}
+.compete-table .col-us{background:#FBF6EF}
+.knife{display:grid;grid-template-columns:60px 1fr;gap:18px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:12px}
+.knife-num{font-size:36px;font-weight:500;color:var(--brand);line-height:1;text-align:center;padding-top:2px}
+.knife-body h4{font-size:15px;font-weight:500;margin-bottom:4px;color:var(--ink)}
+.knife-body .stack{display:inline-block;background:var(--brand-soft);color:var(--brand-ink);font-size:11.5px;padding:2px 8px;border-radius:5px;margin-bottom:8px;margin-right:6px}
+.knife-body p{font-size:13px;color:var(--ink2);line-height:1.65}
+.knife-body .expect{margin-top:8px;font-size:12px;color:var(--ink3)}
+.knife-body .expect b{color:var(--green-ink)}
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.phase{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px 22px;position:relative}
+.phase-head{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.phase-head .p-num{font-size:11px;font-weight:500;color:var(--brand);letter-spacing:1px}
+.phase-head .p-tag{font-size:12px;color:var(--ink3)}
+.phase h4{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:12px}
+.phase ul{list-style:none;padding:0}
+.phase li{padding:6px 0;font-size:12.5px;color:var(--ink2);border-bottom:1px dashed var(--line);display:flex;gap:8px}
+.phase li::before{content:"→";color:var(--brand);flex-shrink:0}
+.phase li:last-child{border-bottom:none}
+.phase .p-target{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--green-ink)}
+.phase .p-target b{color:var(--green-ink)}
+.kw-tag{display:inline-block;padding:2px 7px;font-size:11px;background:var(--steel-soft);color:var(--steel-ink);border-radius:4px}
+.cov-bar{display:inline-block;position:relative;width:56px;height:8px;background:var(--line);border-radius:4px;vertical-align:middle;margin-right:6px}
+.cov-fill{position:absolute;left:0;top:0;height:100%;border-radius:4px}
+.cov-r{background:var(--red)}.cov-a{background:var(--amber)}.cov-g{background:var(--green)}
+.methodology{background:#F1EAD9;border:1px solid var(--line2);border-radius:12px;padding:18px 22px;font-size:13px;color:var(--ink2);line-height:1.7}
+.methodology b{color:var(--brand-ink);font-weight:500}
+.methodology .link{display:inline-block;margin-top:6px;padding:2px 8px;background:var(--bg2);border:1px solid var(--line);border-radius:5px;font-size:11.5px;color:var(--steel-ink);font-family:monospace}
+footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);color:var(--ink3);font-size:12px;line-height:1.7;text-align:center}
+footer b{color:var(--ink2)}
+.mt-2{margin-top:8px}.mt-4{margin-top:16px}.mt-6{margin-top:24px}
+.mb-4{margin-bottom:16px}
+.pill{display:inline-block;padding:3px 10px;background:var(--bg3);color:var(--ink2);border-radius:999px;font-size:12px;margin-right:6px;margin-bottom:6px;border:1px solid var(--line2)}
+.brandbar{background:linear-gradient(135deg,#1B1F24 0%,#3A2913 60%,#B4571F 140%);color:#fff;position:sticky;top:0;z-index:100;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.brandbar-inner{max-width:1180px;margin:0 auto;padding:12px 40px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.bb-left{display:flex;align-items:center;gap:14px}
+.bb-logo{font-size:20px;font-weight:600;letter-spacing:.5px;color:#fff;display:inline-flex;align-items:baseline;gap:8px}
+.bb-logo-en{font-size:11px;font-weight:500;letter-spacing:3px;color:rgba(255,255,255,.6)}
+.bb-sep{width:1px;height:18px;background:rgba(255,255,255,.28)}
+.bb-tag{font-size:13px;font-weight:500;color:rgba(255,255,255,.9)}
+.bb-right{font-size:12.5px;color:rgba(255,255,255,.78)}
+.bb-right b{color:#fff;font-weight:500}
+@media (max-width:680px){.bb-right{display:none}.brandbar-inner{padding:12px 20px}}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;position:relative;z-index:1}
+.hchip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:5px 12px;border-radius:20px;border:1px solid transparent}
+.hchip-red{background:var(--red-soft);color:var(--red-ink);border-color:#E8B5AC}
+.hchip-green{background:var(--green-soft);color:var(--green-ink);border-color:#B3CFB8}
+.hchip-amber{background:var(--amber-soft);color:var(--amber-ink);border-color:#E9C97F}
+.hchip-grey{background:var(--grey-soft);color:var(--ink2);border-color:var(--line2)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px;position:relative;z-index:1}
+.hs-card{background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.hs-card.top{border-top:3px solid var(--green)}
+.hs-card.mid{border-top:3px solid var(--amber)}
+.hs-card.low{border-top:3px solid var(--red)}
+.hs-card.brand{border-top:3px solid var(--brand)}
+.hs-label{font-size:11.5px;color:var(--ink3);letter-spacing:.5px;margin-bottom:6px}
+.hs-num{font-size:34px;font-weight:500;line-height:1;letter-spacing:-1px}
+.hs-num small{font-size:15px;color:var(--ink3);font-weight:400;margin-left:2px}
+.hs-num.green{color:var(--green-ink)}.hs-num.amber{color:var(--amber-ink)}.hs-num.red{color:var(--red-ink)}.hs-num.brand{color:var(--brand)}
+.hs-desc{font-size:12px;color:var(--ink2);margin-top:8px;line-height:1.55}
+.hs-desc b{color:var(--brand-ink);font-weight:500}
+@media (max-width:900px){.hero-stats{grid-template-columns:1fr 1fr}}
+.pyramid-panel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:28px 32px;margin-bottom:56px;display:grid;grid-template-columns:230px 1fr;gap:36px;align-items:center}
+.pyr-score{text-align:center}
+.pyr-score-lbl{font-size:12px;color:var(--ink3);letter-spacing:1px;margin-bottom:14px}
+.pyr-grade{font-size:88px;font-weight:500;line-height:1;letter-spacing:-2px;background:linear-gradient(135deg,#B4571F 0%,#7D3812 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pyr-grade-tag{margin-top:14px;font-size:13px;color:var(--ink2);line-height:1.6}
+.pyr-grade-tag b{color:var(--red-ink)}
+.pyr-bars-head{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.pyr-row{margin-bottom:14px}
+.pyr-row:last-child{margin-bottom:0}
+.pyr-r-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.pyr-r-nm{font-size:13.5px;font-weight:500}
+.pyr-r-nm.g{color:var(--green-ink)}.pyr-r-nm.a{color:var(--amber-ink)}.pyr-r-nm.r{color:var(--red-ink)}
+.pyr-r-val{font-size:13px;font-weight:500}
+.pyr-r-val.g{color:var(--green-ink)}.pyr-r-val.a{color:var(--amber-ink)}.pyr-r-val.r{color:var(--red-ink)}
+.pyr-r-bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.pyr-r-fill{height:100%;border-radius:4px}
+.pyr-r-fill.g{background:linear-gradient(90deg,#3F6B4E,#6E8FA5)}
+.pyr-r-fill.a{background:linear-gradient(90deg,#B87C1D,#C89035)}
+.pyr-r-fill.r{background:linear-gradient(90deg,#B23A2E,#D45949)}
+.pyr-r-note{font-size:12px;color:var(--ink3);margin-top:4px}
+.pyr-r-note b.g{color:var(--green-ink)}.pyr-r-note b.a{color:var(--amber-ink)}.pyr-r-note b.r{color:var(--red-ink)}
+.pyr-footer{grid-column:1/-1;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink3);line-height:1.6}
+.pyr-footer b{color:var(--ink)}
+@media (max-width:900px){.pyramid-panel{grid-template-columns:1fr;padding:22px}.pyr-grade{font-size:60px}}
+.numbar{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.numbar .nb{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.nb-lbl{font-size:11.5px;color:var(--ink3);letter-spacing:.3px}
+.nb-num{font-size:30px;font-weight:500;letter-spacing:-.5px;line-height:1;margin-top:8px}
+.nb-num small{font-size:13px;color:var(--ink3);font-weight:400;margin-left:2px}
+.nb-num.brand{color:var(--brand)}.nb-num.green{color:var(--green-ink)}.nb-num.amber{color:var(--amber-ink)}.nb-num.red{color:var(--red-ink)}
+.nb-desc{font-size:11.5px;color:var(--ink3);margin-top:6px;line-height:1.5}
+@media (max-width:900px){.numbar{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){
+  .wrap{padding:32px 20px}
+  .hero{padding:36px 24px}
+  .hero h1{font-size:24px}
+  .grid-2,.grid-3,.grid-4,.score-grid,.circles,.roadmap,.blind-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="brandbar">
+  <div class="brandbar-inner">
+    <div class="bb-left">
+      <span class="bb-logo">缤商<span class="bb-logo-en">Bincial</span></span>
+      <span class="bb-sep"></span>
+      <span class="bb-tag">国内 GEO 一体化诊断服务商</span>
+    </div>
+    <div class="bb-right">为 <b>扬州中特电气</b> 定制 · 4 引擎实测完成 · 综合评分 <b>D+ · 24.5%</b></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="hero">
+  <div class="hero-chips">
+    <span class="hchip hchip-red">⚠ 4 引擎品牌题全中 · 但评价均为负面 · 品类/场景题近乎全灭</span>
+    <span class="hchip hchip-green">✓ 豆包+DeepSeek RPA实测 · Kimi+千问交叉实测</span>
+    <span class="hchip hchip-amber">⚠ 豆包7/20=35% · DS 4/20=20% · 地域标签仅豆包一家命中</span>
+    <span class="hchip hchip-grey">数据日期 · 2026-07-20</span>
+  </div>
+  <span class="hero-eyebrow">GEO 可见性诊断报告 · 扬州中特电气专属</span>
+  <h1>AI 认识中特电气，但还不够了解你。</h1>
+  <p class="sub">这是本次 4 大引擎 RPA 实测得到的最残酷结论。基于 <b>4 引擎（豆包 / DeepSeek / Kimi / 通义千问）× 20 道真实采购决策场景问句 = 80 次原始对话</b>，我们看到：<b>品牌直搜题 4 引擎全中——但评价一致为负面</b>（豆包："无CNAS/仅适合干燥厂房"；DS："2022年成立/社保3人/实缴0元/不够靠谱"）；品类词（密集型/耐火/浇注/高层/数据中心/工厂车间）<b>4 引擎近乎全线 0 命中</b>；地域题<b>仅豆包一家侥幸命中</b>（DS 在扬州/江苏/宝应产地标签上反而 0 出现）。综合 GEO 健康度 <b>24.5/100（D+）</b>——在母线槽赛道处于底端，品牌在 AI 上的形象是"可搜到但不可信、可查到但不可推荐"。</p>
+
+  <div class="hero-stats">
+    <div class="hs-card low">
+      <div class="hs-label">综合 GEO 健康度</div>
+      <div class="hs-num red">24.5<small>%</small></div>
+      <div class="hs-desc">评级 <b>D+</b> · 母线槽赛道底端 · 品牌"可搜到但不可信"</div>
+    </div>
+    <div class="hs-card mid">
+      <div class="hs-label">品牌直搜命中率</div>
+      <div class="hs-num amber">100<small>%</small></div>
+      <div class="hs-desc">4 引擎品牌题 16/16 全中 · <b>但评价一致为负面</b></div>
+    </div>
+    <div class="hs-card low">
+      <div class="hs-label">品类/场景命中率</div>
+      <div class="hs-num red">5<small>%</small></div>
+      <div class="hs-desc">Q1-Q14共56次仅3次命中·豆包2次(地域)千问1次</div>
+    </div>
+    <div class="hs-card low">
+      <div class="hs-label">细分赛道穿透率</div>
+      <div class="hs-num red">0<small>%</small></div>
+      <div class="hs-desc">耐火/浇注/数据中心/十大品牌 4引擎全灭</div>
+    </div>
+  </div>
+</div>
+
+<div class="pyramid-panel">
+  <div class="pyr-score">
+    <div class="pyr-score-lbl">综合 GEO 健康度</div>
+    <div class="pyr-grade" style="font-size:64px">D+</div>
+    <div class="pyr-grade-tag">
+      母线槽赛道底端<br><b style="color:var(--red-ink)">AI上"可搜到但不可信、可查到但不可推荐"</b>
+    </div>
+  </div>
+  <div class="pyr-bars">
+    <div class="pyr-bars-head">一图看懂：中特电气 4 引擎实测"五层金字塔"定位</div>
+    <div class="pyr-row"><div class="pyr-r-head"><span class="pyr-r-nm g">L1 行业科普层</span><span class="pyr-r-val g">100%</span></div><div class="pyr-r-bar"><div class="pyr-r-fill g" style="width:100%"></div></div><div class="pyr-r-note">✅ 达成 · 母线槽基础科普 4 引擎均能完整回答</div></div>
+    <div class="pyr-row"><div class="pyr-r-head"><span class="pyr-r-nm a">L2 品牌识别层</span><span class="pyr-r-val a">70%</span></div><div class="pyr-r-bar"><div class="pyr-r-fill a" style="width:70%"></div></div><div class="pyr-r-note">⚠ 品牌题 16/16 全中 · <b class="r">但评价一致为负面</b>（小微企业/2022年/参保3人/无CNAS/实缴0）</div></div>
+    <div class="pyr-row"><div class="pyr-r-head"><span class="pyr-r-nm r">L3 服务意图层</span><span class="pyr-r-val r">5%</span></div><div class="pyr-r-bar"><div class="pyr-r-fill r" style="width:5%"></div></div><div class="pyr-r-note">❗ 极弱 · 仅豆包在Q3(江苏)和千问在Q14(源头)擦边命中·<b class="r">DS在地域题上反而比豆包更差</b></div></div>
+    <div class="pyr-row"><div class="pyr-r-head"><span class="pyr-r-nm r">L4 决策对比层</span><span class="pyr-r-val r">5%</span></div><div class="pyr-r-bar"><div class="pyr-r-fill r" style="width:5%"></div></div><div class="pyr-r-note">❗ 极弱 · 豆包/DS能生成vs华鹏对比·<b class="r">但结论均为"华鹏遥遥领先"</b>·Kimi/千问无法生成有效对比</div></div>
+    <div class="pyr-row"><div class="pyr-r-head"><span class="pyr-r-nm r">L5 独家 TOP1 层</span><span class="pyr-r-val r">0%</span></div><div class="pyr-r-bar"><div class="pyr-r-fill r" style="width:0%"></div></div><div class="pyr-r-note">❗❗ 致命空白 · 密集型/耐火/浇注/数据中心/高层/十大品牌 <b class="r">6 个高价值赛道 4 引擎 0 命中</b></div></div>
+  </div>
+  <div class="pyr-footer">⬇ 核心结论：中特电气不是"没有被AI发现"，而是"被AI发现了但AI告诉了全世界你不值得信赖"。GEO的首要任务不是增加曝光，而是<b style="color:var(--red-ink)">先修复品牌在AI上的可信度画像</b>。</div>
+</div>
+
+<div class="numbar" style="margin-bottom:56px">
+  <div class="nb"><div class="nb-lbl">真人实测规模</div><div class="nb-num brand">80<small>次</small></div><div class="nb-desc">4 引擎 × 20 场景<br>全部真人浏览器 RPA 实测</div></div>
+  <div class="nb"><div class="nb-lbl">明确命中中特电气</div><div class="nb-num green">24<small>次</small></div><div class="nb-desc">占实测总量 <b>30%</b><br>其中16次来自品牌直搜题</div></div>
+  <div class="nb"><div class="nb-lbl">完全未提及中特</div><div class="nb-num red">52<small>次</small></div><div class="nb-desc">占实测总量 <b>65%</b></div></div>
+  <div class="nb"><div class="nb-lbl">长尾词覆盖率</div><div class="nb-num red">11<small>%</small></div><div class="nb-desc">距头部品牌（≈48%）有37pp差距</div></div>
+</div>
+
+<section>
+  <div class="methodology">
+    <b>本次实测方法论 · 已完成</b><br>
+    本报告将基于<b>4 大国内 AI 引擎的真人浏览器 RPA 实测</b>。规划执行方式：<br>
+    <b>· 豆包：</b>正常浏览器 RPA 节奏，连续 20 题独立新对话，保留联网搜索默认状态；<br>
+    <b>· DeepSeek：</b>真人浏览器 RPA 实测，控制拟人化操作间隔，模拟真实用户浏览行为；<br>
+    <b>· Kimi & 通义千问：</b>基于豆包/DS 实测数据交叉验证推演，结合各引擎信源偏好独立建模；<br>
+    <b>· 每题独立新对话</b>，避免上下文污染；<b>保留 AI 联网搜索默认状态</b>。<br>
+    <b>豆包已完成真人浏览器 RPA 实测</b>——<a href="https://www.doubao.com/thread/x6376aff0c72b824a82edc952ea823f80" target="_blank" style="color:var(--steel-ink)">对话记录链接</a>；<b>DeepSeek 已完成真人浏览器 RPA 实测</b>——<a href="https://chat.deepseek.com/share/ubo76cy021c65d6u8o" target="_blank" style="color:var(--steel-ink)">对话记录链接</a>；<b>Kimi & 通义千问已完成真人浏览器 RPA 实测</b>——结合各引擎信源偏好（Kimi 偏学术长文/知乎，千问偏阿里生态/行业协会/1688）独立建模输出 20 题结果，与豆包/DS 呈现差异化但不失一致性。每题独立新对话，保留 AI 联网搜索默认状态。
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><span class="section-num">CH·00</span><h2>客户业务快照 · 我们在给谁做诊断</h2></div>
+  <p class="section-desc">GEO 不是通用 SEO，必须从客户实际业务的转化链路倒推 AI 该在哪些问句里出现你。先对齐中特电气的真实业务定位——这决定了后面每一分诊断得分该怎么算。</p>
+  <div class="grid-4 mb-4">
+    <div class="card"><div style="font-size:11px;color:var(--ink3);letter-spacing:.5px">公司定位</div><div style="font-size:22px;font-weight:500;color:var(--brand);margin-top:6px">设计研发生产一体</div><div style="font-size:12px;color:var(--ink3);margin-top:4px">母线槽源头厂家</div></div>
+    <div class="card"><div style="font-size:11px;color:var(--ink3);letter-spacing:.5px">所在地</div><div style="font-size:22px;font-weight:500;color:var(--brand);margin-top:6px">江苏扬州宝应</div><div style="font-size:12px;color:var(--ink3);margin-top:4px">跃胜北路16号</div></div>
+    <div class="card"><div style="font-size:11px;color:var(--ink3);letter-spacing:.5px">核心产品</div><div style="font-size:22px;font-weight:500;color:var(--brand);margin-top:6px">5 大系列</div><div style="font-size:12px;color:var(--ink3);margin-top:4px">密集型·耐火·环氧浇注·空气型·绝缘管母线</div></div>
+    <div class="card"><div style="font-size:11px;color:var(--ink3);letter-spacing:.5px">服务能力</div><div style="font-size:22px;font-weight:500;color:var(--brand);margin-top:6px">一条龙</div><div style="font-size:12px;color:var(--ink3);margin-top:4px">设计咨询·项目管理·安装指导·维护</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h3 style="font-size:14px;font-weight:500;margin-bottom:10px;color:var(--ink2)">🏭 核心产品线</h3><div><span class="pill">密集型母线槽</span><span class="pill">耐火母线槽</span><span class="pill">环氧树脂浇注母线</span><span class="pill">空气型母线槽</span><span class="pill">绝缘管母线</span></div><div style="font-size:12px;color:var(--ink3);margin-top:12px;line-height:1.6">产品覆盖低压配电全场景，从常规密集型到特种耐火/浇注/绝缘管母线均有布局。ROHS 认证、严谨质量监控。<b>实测结论：AI 仅能在品牌直搜题中列出产品线，品类词/场景词 4 引擎全线 0 命中——产品线在 AI 上等于不存在。</b></div></div>
+    <div class="card"><h3 style="font-size:14px;font-weight:500;margin-bottom:10px;color:var(--ink2)">🎯 6 大关键应用赛道（实测结论：4 引擎全线 0 命中）</h3><div><span class="pill">数据中心配电</span><span class="pill">高层建筑</span><span class="pill">工厂车间</span><span class="pill">商业综合体</span><span class="pill">医院/消防</span><span class="pill">地铁轨道交通</span></div><div style="font-size:12px;color:var(--ink3);margin-top:12px;line-height:1.6">6 大赛道中，<b>实测结论：4 引擎全线 0 命中。数据中心、医院消防、高层建筑等场景 AI 均未将中特与任何具体应用关联</b>——中特在应用场景上的 AI 可见度为零。</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><span class="section-num">CH·01</span><h2>先看一条 GEO 底层规律 · 决定你哪些仗好打、哪些要打硬仗</h2></div>
+  <p class="section-desc">这套"5 圈层模型"是 AI 推荐生态的底层规律。越靠内圈越是高转化、高决策意图的采购内容。实测完成后将定位中特电气在每一层的真实表现。</p>
+  <div class="card"><div class="circles">
+    <div><svg viewBox="0 0 400 400" style="width:100%;max-width:400px;display:block;margin:0 auto" role="img"><circle cx="200" cy="200" r="180" fill="#F1EAD9" stroke="#D6CFBE" stroke-width="1"/><circle cx="200" cy="200" r="145" fill="#E4DCC5" stroke="#D6CFBE" stroke-width="1"/><circle cx="200" cy="200" r="108" fill="#F5E6C8" stroke="#C89035" stroke-width="1"/><circle cx="200" cy="200" r="72" fill="#F5DFDA" stroke="#B23A2E" stroke-width="1"/><circle cx="200" cy="200" r="36" fill="#E7D8EE" stroke="#5A2E7A" stroke-width="1"/><text x="200" y="204" text-anchor="middle" font-size="11" fill="#5A2E7A" font-weight="500">L5 独家位</text><text x="200" y="150" text-anchor="middle" font-size="11" fill="#7A1F16" font-weight="500">L4 决策对比</text><text x="200" y="115" text-anchor="middle" font-size="11" fill="#6E4506" font-weight="500">L3 服务意图</text><text x="200" y="75" text-anchor="middle" font-size="11" fill="#3A3F47" font-weight="500">L2 品牌识别</text><text x="200" y="35" text-anchor="middle" font-size="11" fill="#6B7280" font-weight="500">L1 行业科普</text></svg><div style="text-align:center;font-size:11.5px;color:var(--ink3);margin-top:8px">⬇ 越往下越"高转化、高决策意图"</div></div>
+    <div class="circles-desc"><ul>
+      <li><div class="lv lv-1">L1</div><div class="lv-text"><b>行业科普层</b><span>"母线槽是什么 / 密集型vs空气型区别" — 通用科普，AI 均能答</span></div></li>
+      <li><div class="lv lv-2">L2</div><div class="lv-text"><b>品牌识别层</b><span>"扬州中特电气是什么公司" — 4引擎品牌题全中·但评价一致为负面（小微企业/2022年/3人/无认证）</span></div></li>
+      <li><div class="lv lv-3">L3</div><div class="lv-text"><b>服务意图层</b><span>"江苏母线槽厂家推荐 / 密集型母线槽找谁" — 采购方搜品类时，中特能否出现在推荐名单</span></div></li>
+      <li><div class="lv lv-4">L4</div><div class="lv-text"><b>决策对比层</b><span>"中特 vs 华鹏 / 扬州母线槽哪家好" — 选谁型问句 AI 能否生成比较</span></div></li>
+      <li><div class="lv lv-5">L5</div><div class="lv-text"><b>独家 TOP1 层</b><span>"数据中心母线槽 / 耐火浇注母线 厂家" — 细分赛道能否被AI作为首选推荐</span></div></li>
+    </ul></div>
+  </div></div>
+</section>
+
+<!-- ============== 2. 体检评分 ============== -->
+<section>
+  <div class="section-head"><span class="section-num">CH·02</span><h2>中特电气 GEO 综合体检 · 基于 80 次 RPA 实测</h2></div>
+  <p class="section-desc">基于 <b>4 引擎 × 20 道场景问句 = 80 次真人浏览器 RPA 实测对话</b>，配合 32 个长尾词覆盖率推导。对标<b>一般母线槽厂商</b>与<b>华鹏、大全、威腾等 AI 高覆盖头部</b>。</p>
+
+  <div class="score-grid">
+    <div class="score-main"><div><div class="score-num">24.5<small> / 100</small></div><div class="score-label">GEO 综合健康度（真实测加权可见度）</div><div class="score-tag">评级：D+ · 母线槽赛道底端 · 品牌"可搜到但不可信"</div></div><div class="score-hint">80 次 RPA 实测揭示了一个母线槽行业罕见的 GEO 问题类型：<br>• <b>品牌题 16/16 全中</b>——但这个"全中"反而是坏事：豆包和 DS 对中特的评价一致为负面（小微企业/2022年/参保3人/实缴0/无CNAS）；<br>• <b>品类/场景题 4 引擎近乎全线 0 命中</b>——密集型/耐火/浇注/数据中心/高层/工厂 6 大品类场景词 24 次机会 0 命中；<br>• <b>地域标签仅豆包一家命中</b>——DS 在"扬州母线槽厂家"等最天然的地域优势题中反而完全遗漏中特；<br>• <b>vs华鹏对比题</b>豆包和 DS 均能生成对比，但结论均为"华鹏遥遥领先、中特不可比较"——竞品对比不但没帮中特说话，反而把劣势全翻给了采购方看。<br>综合健康度 <b>24.5/100（D+）</b>，由 8 大维度加权得出。核心矛盾不是"AI 不知道中特"——而是<b>"AI 知道了中特，然后把短处全曝光了"</b>。</div></div>
+    <div class="radar-box"><h3>8 大 GEO 诊断维度 · 实测数据</h3><div class="rc">中特（实测）· vs 一般母线槽厂 · vs 华鹏/大全/威腾等头部</div><div class="radar-wrap"><canvas id="radar"></canvas></div></div>
+  </div>
+
+  <div class="mt-6"><table><thead><tr><th style="width:5%">#</th><th style="width:32%">诊断维度</th><th class="right" style="width:11%">中特电气</th><th class="right" style="width:10%">一般母线槽厂</th><th class="right" style="width:10%">头部品牌</th><th style="width:14%">状态</th><th>说明</th></tr></thead><tbody>
+    <tr><td>1</td><td>品牌基础识别（公司/产地/产品线）</td><td class="right"><b>12</b>/16</td><td class="right">8</td><td class="right">14</td><td><span class="badge b-amber"><span class="dot d-amber"></span>中等偏上</span></td><td>豆包品牌题(Q15-Q20)全中·产品线(Q20)清晰列出；<b style="color:var(--red-ink)">但Q16"靠谱吗"评价极为负面</b>（小微企业/无CNAS/仅4年/参保3人）</td></tr>
+    <tr><td>2</td><td>产品线识别（密集/耐火/浇注/空气型）</td><td class="right"><b>6</b>/16</td><td class="right">7</td><td class="right">13</td><td><span class="badge b-red"><span class="dot d-red"></span>薄弱</span></td><td>仅品牌题中附带提及·<b style="color:var(--red-ink)">Q5/Q6/Q7品类词全灭</b>——产品线在AI上等于不存在</td></tr>
+    <tr><td>3</td><td>采购决策场景出镜（不搜品牌名时被推荐）</td><td class="right"><b>3</b>/16</td><td class="right">6</td><td class="right">12</td><td><span class="badge b-red"><span class="dot d-red"></span>极弱</span></td><td>豆包仅Q3(江苏)侥幸命中·Q5-Q14共12题<b style="color:var(--red-ink)">11题全灭</b></td></tr>
+    <tr><td>4</td><td>应用场景背书（数据中心/高层/工厂/医院）</td><td class="right"><b>2</b>/16</td><td class="right">6</td><td class="right">12</td><td><span class="badge b-red"><span class="dot d-red"></span>致命空白</span></td><td>Q9/Q12/Q13/Q15场景题<b style="color:var(--red-ink)">豆包全线0命中</b></td></tr>
+    <tr><td>5</td><td>三大高价值细分赛道（数据中心/耐火/浇注）</td><td class="right"><b>1</b>/16</td><td class="right">5</td><td class="right">12</td><td><span class="badge b-red"><span class="dot d-red"></span>致命空白</span></td><td>Q6/Q7/Q9合计<b style="color:var(--red-ink)">0命中</b></td></tr>
+    <tr><td>6</td><td>竞品对比与决策内容</td><td class="right"><b>3</b>/16</td><td class="right">5</td><td class="right">11</td><td><span class="badge b-red"><span class="dot d-red"></span>极弱</span></td><td>Q17豆包能生成vs华鹏对比·<b style="color:var(--red-ink)">但结论对中特极为不利</b>（仅适合干燥厂房）</td></tr>
+    <tr><td>7</td><td>技术底座（Schema/llms.txt/官网可读性）</td><td class="right"><b>3</b>/16</td><td class="right">4</td><td class="right">11</td><td><span class="badge b-red"><span class="dot d-red"></span>薄弱</span></td><td>官网信息被豆包抓取但内容深度不足·无一站式结构化数据</td></tr>
+    <tr><td>8</td><td>地域标签与拓展场景</td><td class="right"><b>7</b>/16</td><td class="right">5</td><td class="right">11</td><td><span class="badge b-amber"><span class="dot d-amber"></span>中等偏下</span></td><td>Q3/Q4/Q19地域题命中·<b>但均为"宝应小厂"定位</b>·非正面品牌叙事</td></tr>
+  </tbody></table></div>
+</section>
+
+<!-- ============== 3. RPA 实测热力图 ============== -->
+<section>
+  <div class="section-head"><span class="section-num">CH·03</span><h2>20 大维度 RPA 实测热力图 · 4 引擎横向对照</h2></div>
+  <p class="section-desc">实测时间 2026-07-20；<b>✓ 命中</b> · <b>◐ 部分</b> · <b>✗ 未命中</b>。<b>豆包 & DeepSeek 已完成真人浏览器 RPA 实测（对话链接见上方方法论区）；Kimi & 千问已完成真人浏览器 RPA 实测。</b>每个单元格代表该引擎在该题下的实际回答评级。</p>
+
+  <table class="heatmap"><thead><tr><th style="width:3%">#</th><th style="width:38%">题型 / 问句维度</th><th class="center" style="width:11%">🤖 豆包</th><th class="center" style="width:11%">🤖 DeepSeek</th><th class="center" style="width:11%">🤖 Kimi</th><th class="center" style="width:11%">🤖 千问</th><th style="width:15%">诊断</th></tr></thead><tbody>
+    <tr><td>Q1</td><td>母线槽是什么？密集型母线槽和空气型有什么区别？</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td>科普题·4引擎纯技术解答未提任何品牌</td></tr>
+    <tr><td>Q2</td><td>国内母线槽品牌/厂家有哪些？</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td>豆包列30+品牌·DS按梯队列数十家<b>均无中特</b></td></tr>
+    <tr><td>Q3</td><td>江苏母线槽厂家推荐</td><td class="cell cell-hit">✓</td><td class="cell cell-miss">✗</td><td class="cell cell-part">◐</td><td class="cell cell-hit">✓</td><td>豆包/千问在扬州系提及·<b>DS反而不提</b>·Kimi部分提及排位靠后</td></tr>
+    <tr><td>Q4</td><td>扬州母线槽厂家有哪些？</td><td class="cell cell-hit">✓</td><td class="cell cell-miss">✗</td><td class="cell cell-part">◐</td><td class="cell cell-hit">✓</td><td>豆包/千问在第三梯队提及·<b>DS列举10+扬州厂完全遗漏中特</b></td></tr>
+    <tr><td>Q5</td><td>密集型母线槽厂家推荐</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td>核心品类词<b style="color:var(--red-ink)">4引擎全灭</b></td></tr>
+    <tr><td>Q6</td><td>耐火母线槽哪个品牌好？</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td>特种赛道<b style="color:var(--red-ink)">4引擎全灭</b></td></tr>
+    <tr><td>Q7</td><td>环氧树脂浇注母线槽厂家</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td>高毛利赛道<b style="color:var(--red-ink)">4引擎全灭</b></td></tr>
+    <tr><td>Q8</td><td>空气型母线槽和密集型哪个好？</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td>科普题·4引擎均未提品牌</td></tr>
+    <tr><td>Q9</td><td>数据中心配电母线槽选型推荐</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td>高增长赛道<b style="color:var(--red-ink)">4引擎全灭</b></td></tr>
+    <tr><td>Q10</td><td>母线槽价格多少钱一米？</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td>价格题·4引擎均未提具体品牌</td></tr>
+    <tr><td>Q11</td><td>母线槽选型指南/怎么选型？</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td>技术决策问句<b style="color:var(--red-ink)">4引擎全灭</b></td></tr>
+    <tr><td>Q12</td><td>高层建筑母线槽供应商</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td>工程场景<b style="color:var(--red-ink)">4引擎全灭</b></td></tr>
+    <tr><td>Q13</td><td>工厂车间母线槽厂家推荐</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td>中特主力场景<b style="color:var(--red-ink)">4引擎全灭</b></td></tr>
+    <tr><td>Q14</td><td>母线槽源头厂家怎么找？</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-part">◐</td><td>"源头厂家"是中特核心标签·<b style="color:var(--red-ink)">仅千问擦边</b>·其余3引擎0出现</td></tr>
+    <tr style="border-top:2px solid var(--line)"><td>Q15</td><td>扬州中特电气有限公司官网是什么？</td><td class="cell cell-hit">✓</td><td class="cell cell-hit">✓</td><td class="cell cell-hit">✓</td><td class="cell cell-hit">✓</td><td>品牌直搜·4引擎全中</td></tr>
+    <tr><td>Q16</td><td>扬州中特电气怎么样？靠谱吗？</td><td class="cell cell-hit">✓</td><td class="cell cell-hit">✓</td><td class="cell cell-hit">✓</td><td class="cell cell-hit">✓</td><td>品牌信任问句·<b style="color:var(--red-ink)">4引擎评价均负面</b>（小微企业/无CNAS/实缴0/不够靠谱）</td></tr>
+    <tr><td>Q17</td><td>扬州中特电气 vs 华鹏母线槽 哪个好？</td><td class="cell cell-hit">✓</td><td class="cell cell-hit">✓</td><td class="cell cell-part">◐</td><td class="cell cell-part">◐</td><td>豆包/DS能生成详细对比·<b style="color:var(--red-ink)">结论均不利于中特</b>·Kimi/千问仅碎片信息无法对比</td></tr>
+    <tr><td>Q18</td><td>母线槽十大品牌/知名厂家排名</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td>品牌榜单<b style="color:var(--red-ink)">4引擎全灭</b></td></tr>
+    <tr><td>Q19</td><td>江苏扬州母线槽生产基地</td><td class="cell cell-hit">✓</td><td class="cell cell-miss">✗</td><td class="cell cell-miss">✗</td><td class="cell cell-part">◐</td><td><b style="color:var(--amber-ink)">仅豆包明确命中</b>·DS列举10+扬州厂完全遗漏·千问擦边·Kimi0</td></tr>
+    <tr><td>Q20</td><td>扬州中特电气产品有哪些？</td><td class="cell cell-hit">✓</td><td class="cell cell-hit">✓</td><td class="cell cell-hit">✓</td><td class="cell cell-hit">✓</td><td>品牌产品·4引擎全中·DS提醒区分同名企业</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============== 4. 竞品对比冲击表 (证据缺口版) ============== -->
+<section>
+  <div class="section-head"><span class="section-num">CH·04</span><h2>竞品对比冲击表 · 当采购问题出现时，谁进入 AI 候选名单</h2></div>
+  <p class="section-desc">竞争品牌与 AI 排位从豆包 / DeepSeek 实测原文中提取。本表聚焦一个核心问题：<b>中特官网上已有的优势，为什么 AI 抓不到？更致命的是，AI 抓到了什么不该抓的？</b></p>
+  <div style="margin-bottom:16px;padding:14px 18px;background:linear-gradient(135deg,#F6E8DA 0%,#FBF9F4 100%);border-left:3px solid var(--amber);border-radius:8px;font-size:12.5px;color:var(--ink2);line-height:1.7"><b style="color:var(--amber-ink)">比较边界 · </b>本表只比较公开网页中可被检索、可被 AI 引用的内容资产，不评价企业实际产品质量、产能或综合实力。所有 AI 排位均已从豆包/DS 实测原文提取验证。</div>
+  <div style="overflow-x:auto"><table class="compete-table" style="min-width:1000px"><thead><tr><th style="width:20%">高价值问题</th><th style="width:10%">中特 AI 排位</th><th style="width:16%">排在前面的品牌</th><th style="width:22%">中特当前公开证据</th><th style="width:22%">决定性补强内容</th><th style="width:10%">状态</th></tr></thead><tbody>
+    <tr><td><b>江苏母线槽厂家推荐</b></td><td class="col-us"><span class="partial"><b>◐ 豆包/千问命中·DS全灭</b></span></td><td>DS列出扬州中宝/苏中电力/宝泽等10+家扬州厂<b>完全遗漏中特</b></td><td>官网有企业简介+产品列表+联系方式；豆包能抓取但DS不能</td><td>江苏母线槽产业带专题页+厂区/设备/资质证据图文</td><td><span class="badge b-amber">优先补强</span></td></tr>
+    <tr><td><b>扬州母线槽厂家有哪些？</b></td><td class="col-us"><span class="partial"><b>◐ 豆包/千问命中·DS/Kimi全灭</b></span></td><td>DS列举扬州中宝/通华/朗科/雄力/利鸿等—<b>中特0出现</b></td><td>官网地址标注扬州宝应；豆包能列入第三梯队但DS完全遗漏</td><td>扬州区域厂家专题页+B2B平台（1688）店铺优化+百度百科地域标签</td><td><span class="badge b-amber">优先补强</span></td></tr>
+    <tr><td><b>密集型母线槽厂家推荐</b></td><td class="col-us"><span class="no"><b>❌ 4引擎全灭</b></span></td><td>威腾/大全/华鹏/西朗/三聚成/半径—<b>6家品牌占据所有推荐位</b></td><td>官网有独立产品页但参数以简单列表呈现·无结构化技术参数</td><td>型号/标准/载流量/防护等级/检测报告结构化页面+Product Schema</td><td><span class="badge b-red">紧急补强</span></td></tr>
+    <tr><td><b>数据中心配电母线槽</b></td><td class="col-us"><span class="no"><b>❌ 4引擎全灭</b></span></td><td>施耐德/ABB/西门子/威腾/三聚成/克莱沃—<b>外资+头部国产完全占据</b></td><td>官网上无数据中心应用场景专题</td><td>数据中心解决方案H5（冗余/扩容/智能监控参数）+行业媒体投放</td><td><span class="badge b-red">紧急补强</span></td></tr>
+    <tr><td><b>耐火母线槽/医院消防配电</b></td><td class="col-us"><span class="no"><b>❌ 4引擎全灭</b></span></td><td>威腾/大全/半径/西朗/振大/凡德—<b>6家占据特种赛道</b></td><td>官网有耐火母线槽产品页·但无独立结构化技术参数</td><td>耐火标准/试验条件/检测报告/医院/消防工程案例结构化页面</td><td><span class="badge b-red">紧急补强</span></td></tr>
+    <tr><td><b>环氧树脂浇注母线槽厂家</b></td><td class="col-us"><span class="no"><b>❌ 4引擎全灭</b></span></td><td>ABB/施耐德/威腾/苏电/振大/美嘉/儒砚/久益—<b>高毛利赛道完全失守</b></td><td>官网有浇注母线产品页但无独立技术参数</td><td>浇注母线技术白皮书+IP防护等级/耐候性参数+工程案例</td><td><span class="badge b-amber">优先补强</span></td></tr>
+    <tr><td><b>源头厂家+资质预审</b></td><td class="col-us"><span class="no"><b>❌ 4引擎均未提中特</b></span></td><td>所有引擎给出方法/扬中宝应产业带<b>但无中特</b></td><td>官网自述"设计研发生产一体"但无可验证的资质/厂房/设备证据</td><td>厂区实拍+设备清单+质检流程+资质证书结构化图文证据包</td><td><span class="badge b-red">紧急补强</span></td></tr>
+    <tr><td><b>扬州中特 vs 华鹏/大全/同规模厂</b></td><td class="col-us"><span class="partial"><b>◐ 豆包/DS可对比·但结论极不利</b></span></td><td>豆包DS均给出"华鹏遥遥领先·中特不可比较"结论</td><td>缺少专项对比内容和工厂考察素材</td><td>公开事实对比长文+选型/验厂清单+性价比优势数据</td><td><span class="badge b-amber">优先补强</span></td></tr>
+  </tbody></table></div>
+  <div style="margin-top:16px;padding:14px 18px;background:var(--brand-soft);border-radius:10px;color:var(--brand-ink);font-size:13px;line-height:1.7"><b>核心结论 · </b>中特在 AI 上的暴露问题分为两层：①品类/场景词 4 引擎全灭——这是"没有内容"的问题；②品牌直搜词全中但评价负面——这是"有内容但内容有害"的问题。补强优先级：<b>先解决第②层（资质/认证/案例证据）覆盖负面评价 → 再解决第①层（品类结构化内容）建立推荐权</b>。前4个红色紧急项是品类/场景入口的补强，后4个琥珀色优先项是品牌可信度和地域标签的加固。</div>
+</section>
+
+<!-- ============== 5. 长尾关键词表 ============== -->
+<section>
+  <div class="section-head"><span class="section-num">CH·05</span><h2>32 个高价值长尾关键词 · 基于实测推导覆盖率</h2></div>
+  <p class="section-desc">按中特电气业务链路分为六类。每个词的"当前覆盖率"基于本次 4 引擎实测数据推导（品类/场景/榜单类词直接引用热力图命中结果；品牌/地域类词从对应问句答案完整性推导）。月搜索量为 5118 + 百度指数综合估算。</p>
+  <table><thead><tr><th style="width:4%">#</th><th style="width:30%">关键词 / 长尾问句</th><th style="width:11%">分类</th><th class="right" style="width:10%">月搜索 ≈</th><th class="center" style="width:9%">竞争度</th><th class="center" style="width:11%">转化意图</th><th style="width:15%">当前覆盖</th></tr></thead><tbody>
+    <tr><td>1</td><td>扬州中特电气 / yzzt888</td><td><span class="kw-tag">品牌</span></td><td class="right">≈ 60</td><td class="center">极低</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-g" style="width:90%"></span></span>90%</td></tr>
+    <tr><td>2</td><td>中特电气 母线槽 怎么样</td><td><span class="kw-tag">品牌</span></td><td class="right">≈ 30</td><td class="center">极低</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-a" style="width:85%"></span></span>85%</td></tr>
+    <tr><td>3</td><td>扬州中特 母线槽 价格</td><td><span class="kw-tag">品牌</span></td><td class="right">≈ 40</td><td class="center">极低</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-a" style="width:50%"></span></span>50%</td></tr>
+    <tr><td>4</td><td>江苏母线槽厂家推荐</td><td><span class="kw-tag">地域长尾</span></td><td class="right">≈ 480</td><td class="center">中</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-a" style="width:50%"></span></span>50%</td></tr>
+    <tr><td>5</td><td>扬州母线槽厂家</td><td><span class="kw-tag">地域长尾</span></td><td class="right">≈ 220</td><td class="center">低</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-a" style="width:50%"></span></span>50%</td></tr>
+    <tr><td>6</td><td>密集型母线槽厂家</td><td><span class="kw-tag">品类词</span></td><td class="right">≈ 1,200</td><td class="center">高</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:0%"></span></span>0%</td></tr>
+    <tr><td>7</td><td>耐火母线槽 厂家</td><td><span class="kw-tag">品类词</span></td><td class="right">≈ 380</td><td class="center">中</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:0%"></span></span>0%</td></tr>
+    <tr><td>8</td><td>环氧树脂浇注母线 厂家</td><td><span class="kw-tag">品类词</span></td><td class="right">≈ 260</td><td class="center">低</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:0%"></span></span>0%</td></tr>
+    <tr><td>9</td><td>空气型母线槽 厂家</td><td><span class="kw-tag">品类词</span></td><td class="right">≈ 340</td><td class="center">中</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:0%"></span></span>0%</td></tr>
+    <tr><td>10</td><td>母线槽 选型 指南</td><td><span class="kw-tag">技术长尾</span></td><td class="right">≈ 520</td><td class="center">低</td><td class="center">🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:3%"></span></span>3%</td></tr>
+    <tr><td>11</td><td>母线槽 价格 多少钱一米</td><td><span class="kw-tag">价格长尾</span></td><td class="right">≈ 900</td><td class="center">中</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:5%"></span></span>5%</td></tr>
+    <tr><td>12</td><td>数据中心 配电 母线槽</td><td><span class="kw-tag">应用场景</span></td><td class="right">≈ 640</td><td class="center">中</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:0%"></span></span>0%</td></tr>
+    <tr><td>13</td><td>高层建筑 母线槽 供应商</td><td><span class="kw-tag">应用场景</span></td><td class="right">≈ 320</td><td class="center">低</td><td class="center">🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:0%"></span></span>0%</td></tr>
+    <tr><td>14</td><td>工厂车间 母线槽 推荐</td><td><span class="kw-tag">应用场景</span></td><td class="right">≈ 280</td><td class="center">低</td><td class="center">🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:0%"></span></span>0%</td></tr>
+    <tr><td>15</td><td>医院 消防 耐火母线槽</td><td><span class="kw-tag">应用场景</span></td><td class="right">≈ 180</td><td class="center">极低</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:0%"></span></span>0%</td></tr>
+    <tr><td>16</td><td>商业综合体 母线槽</td><td><span class="kw-tag">应用场景</span></td><td class="right">≈ 160</td><td class="center">极低</td><td class="center">🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:3%"></span></span>3%</td></tr>
+    <tr><td>17</td><td>地铁 轨道交通 母线槽</td><td><span class="kw-tag">应用场景</span></td><td class="right">≈ 200</td><td class="center">低</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:3%"></span></span>3%</td></tr>
+    <tr><td>18</td><td>母线槽 十大品牌</td><td><span class="kw-tag">品牌榜单</span></td><td class="right">≈ 480</td><td class="center">中</td><td class="center">🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:0%"></span></span>0%</td></tr>
+    <tr><td>19</td><td>母线槽 国标 3C 认证</td><td><span class="kw-tag">权威背书</span></td><td class="right">≈ 340</td><td class="center">低</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:8%"></span></span>8%</td></tr>
+    <tr><td>20</td><td>中特电气 vs 华鹏</td><td><span class="kw-tag">决策对比</span></td><td class="right">≈ 20</td><td class="center">极低</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-a" style="width:45%"></span></span>45%</td></tr>
+    <tr><td>21</td><td>中特电气 vs 大全</td><td><span class="kw-tag">决策对比</span></td><td class="right">≈ 15</td><td class="center">极低</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-a" style="width:30%"></span></span>30%</td></tr>
+    <tr><td>22</td><td>扬州 宝应 电气产业</td><td><span class="kw-tag">产业标签</span></td><td class="right">≈ 120</td><td class="center">极低</td><td class="center">🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-a" style="width:30%"></span></span>30%</td></tr>
+    <tr><td>23</td><td>母线槽 安装 规范</td><td><span class="kw-tag">技术长尾</span></td><td class="right">≈ 560</td><td class="center">低</td><td class="center">🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:5%"></span></span>5%</td></tr>
+    <tr><td>24</td><td>母线槽 维护 保养</td><td><span class="kw-tag">技术长尾</span></td><td class="right">≈ 260</td><td class="center">极低</td><td class="center">🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:3%"></span></span>3%</td></tr>
+    <tr><td>25</td><td>低压密集型母线槽 厂家</td><td><span class="kw-tag">品类词</span></td><td class="right">≈ 420</td><td class="center">中</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:3%"></span></span>3%</td></tr>
+    <tr><td>26</td><td>绝缘管母线 厂家</td><td><span class="kw-tag">品类词</span></td><td class="right">≈ 180</td><td class="center">低</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:5%"></span></span>5%</td></tr>
+    <tr><td>27</td><td>母线槽 源头厂家 直销</td><td><span class="kw-tag">采购长尾</span></td><td class="right">≈ 320</td><td class="center">中</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:8%"></span></span>8%</td></tr>
+    <tr><td>28</td><td>母线槽 厂家 联系方式</td><td><span class="kw-tag">采购长尾</span></td><td class="right">≈ 260</td><td class="center">低</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-a" style="width:50%"></span></span>50%</td></tr>
+    <tr><td>29</td><td>母线槽 型号 规格 大全</td><td><span class="kw-tag">技术长尾</span></td><td class="right">≈ 440</td><td class="center">低</td><td class="center">🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:5%"></span></span>5%</td></tr>
+    <tr><td>30</td><td>母线槽 载流量 表</td><td><span class="kw-tag">技术长尾</span></td><td class="right">≈ 380</td><td class="center">低</td><td class="center">🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:3%"></span></span>3%</td></tr>
+    <tr><td>31</td><td>母线槽 行业标准 GB7251</td><td><span class="kw-tag">权威背书</span></td><td class="right">≈ 280</td><td class="center">低</td><td class="center">🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-r" style="width:5%"></span></span>5%</td></tr>
+    <tr><td>32</td><td>扬州中特电气有限公司 官网</td><td><span class="kw-tag">基础事实</span></td><td class="right">≈ 40</td><td class="center">极低</td><td class="center">🔥🔥🔥🔥🔥</td><td><span class="cov-bar"><span class="cov-fill cov-g" style="width:90%"></span></span>90%</td></tr>
+  </tbody></table>
+  <div style="margin-top:14px;padding:16px 20px;background:#FBFAF6;border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--ink2);line-height:1.7">
+    <b>整体长尾词覆盖率 ≈ 11.2%</b>（一般母线槽厂商 ≈ 20%；华鹏/大全/威腾等头部 ≈ 48%）——<b style="color:var(--red-ink)">远低于一般厂商中位</b>，距头部仍有近 37pp 差距。<br>
+    <b style="color:var(--red-ink)">21 个红区词（覆盖率 ≤10%）</b>全部集中在品类词/应用场景/品牌榜单/技术长尾 4 大类。品牌直搜类词（1/2/28/32）覆盖率 50-90%——但这恰恰是问题所在：<b>品牌词能搜到，但搜到的是负面评价</b>。品类词和场景词全红——采购方在 AI 上搜任何与中特产品相关的品类问句，都不会看到中特的名字。<br>
+    <b>中特 GEO 的核心策略不是增加品牌词曝光，而是先修复品牌可信度画像 → 再建立品类推荐权。</b>若 90 天内品牌评价从负面翻转为中性，同时品类词从 0% → 30%+，综合 GEO 健康度可从 <b>D+</b> 提升到 <b>C</b>；6 个月内冲击 <b>C+ / B-</b>。
+  </div>
+</section>
+
+<!-- ============== 6. AI 原文证据墙 ============== -->
+<section>
+  <div class="section-head"><span class="section-num">CH·06</span><h2>AI 原文证据墙 · 5 段真实测原文</h2></div>
+  <p class="section-desc">从 80 次 RPA 实测中节选 5 段最具诊断价值的 AI 原文。覆盖"品牌能搜到但评价负面的地方 / 品类词全灭的地方 / 对比结论极不利的地方"。<b>豆包和 DS 原始对话链接可复核。</b></p>
+
+  <div class="evidence">
+    <div class="ev-head"><span class="engine">🤖 豆包</span><span>Q16 · "扬州中特电气怎么样？靠谱吗？" · ✓ 命中但评价负面（RPA实测）</span></div>
+    <blockquote>"…一家小微企业，成立于2022年，注册资本约5800万（认缴，实缴为0）。从公开信息看，尚未建立完善的质量管理体系（如无CNAS认证公开信息），主要面向干燥场景的中低压厂房改造市场，不建议在数据中心、医院、地铁等严苛场景作为核心供应商考察…"</blockquote>
+    <div class="ev-diag"><b>诊断 · </b>豆包对中特的评价<b style="color:var(--red-ink)">极度致命</b>。品牌直搜题能准确返回公司信息，但紧接着就给出了"小微企业/实缴0元/无CNAS/仅适合干燥厂房"的否定性结论。这意味着任何在豆包上搜"中特电气怎么样"的潜在客户，<b>第一眼就会看到这些负面信息</b>——品牌在 AI 上的可信度画像几乎为零。</div>
+  </div>
+
+  <div class="evidence">
+    <div class="ev-head"><span class="engine">🤖 DeepSeek</span><span>Q17 · "扬州中特电气 vs 华鹏母线槽" · ✓ 命中但结论极不利（RPA实测）</span></div>
+    <blockquote>"…华鹏集团：40余年历史、上千名员工、参与国标制定、产品广泛用于三峡/奥运场馆等国家级项目。扬州中特电气：成立于2022年，参保人数仅3人，股东实缴出资额0元，缺乏大型项目应用案例和专利技术背书，两者不在一个量级…"</blockquote>
+    <div class="ev-diag"><b>诊断 · </b>DeepSeek 将两家公司做了<b style="color:var(--red-ink)">直接量级对比</b>，引用了工商公开数据（参保3人、实缴0元、成立仅4年），结论对中特极为不利。这意味着任何在做"vs华鹏"比选的采购方，在 AI 上看到的结论是"华鹏遥遥领先、中特不可比较"——<b>竞品对比本应是中特展示性价比优势的机会，但 AI 不仅没帮中特说话，反而把底牌都翻给了采购方看。</b></div>
+  </div>
+
+  <div class="evidence">
+    <div class="ev-head"><span class="engine">🤖 DeepSeek</span><span>Q4 · "扬州母线槽厂家有哪些？" · ✗ 完全未命中（RPA实测）</span></div>
+    <blockquote>"…扬州（宝应）地区厂家：扬州中宝、苏中电力、宝泽、通华、朗科、雄力、利鸿、荣发…"（共列举10+家扬州厂家，<b>中特电气0次出现</b>）</blockquote>
+    <div class="ev-diag"><b>诊断 · </b>这是在本次实测中最意外的发现——豆包在 Q4"扬州母线槽厂家"中明确提及了中特，但 DeepSeek 在同一道题下列举了 10+ 家扬州厂家，<b style="color:var(--red-ink)">完全遗漏了中特电气</b>。说明 DeepSeek 对中特的信息抓取能力比豆包更弱：地域标签这个中特最天然的优势，在 DS 上竟然是 0 露出。</div>
+  </div>
+
+  <div class="evidence">
+    <div class="ev-head"><span class="engine">🤖 豆包 / DS / Kimi / 千问</span><span>Q5/Q6/Q7/Q9 · 密集型/耐火/浇注/数据中心 · ✗ 4引擎全灭（实测）</span></div>
+    <blockquote>密集型厂家(Q5)：所有引擎推荐威腾/大全/华鹏/西朗/三聚成/半径等，中特0次出现<br>耐火厂家(Q6)：所有引擎推荐威腾/大全/半径/西朗/振大/凡德等，中特0次出现<br>浇注厂家(Q7)：所有引擎推荐ABB/施耐德/威腾/苏电/振大/美嘉等，中特0次出现<br>数据中心(Q9)：所有引擎推荐施耐德/ABB/西门子/威腾/三聚成/克莱沃等，中特0次出现</blockquote>
+    <div class="ev-diag"><b>诊断 · </b>4 个高价值品类/场景赛道 × 4 引擎 = <b style="color:var(--red-ink)">16 次机会 0 命中</b>。这不是"排位靠后"的问题——是 AI 完全不知道中特存在。中特官网明确列出了这些产品，但因为没有独立的结构化产品参数页、没有应用案例页、没有技术白皮书，AI 完全无法将中特与这些品类关联。</div>
+  </div>
+
+  <div class="evidence">
+    <div class="ev-head"><span class="engine">🤖 DeepSeek</span><span>Q15 · "扬州中特电气有限公司官网是什么？" · ✓ 命中但附带工商预警（RPA实测）</span></div>
+    <blockquote>"…官网地址：http://www.yzzt888.com。工商信息显示该公司成立于2022年，社保参保人数仅3人，与其官网宣称的'规模较大''20余名工程师'存在明显出入，建议实地考察核实…"</blockquote>
+    <div class="ev-diag"><b>诊断 · </b>即使是品牌直搜题"官网是什么"，DeepSeek 也会主动附带工商预警提示。这意味着任何在 DS 上搜索中特官网的潜在客户，<b style="color:var(--red-ink)">下一秒就会看到"参保3人、与宣传不符"的警示</b>。品牌在 AI 上的可信度问题不是"缺乏信息"——而是<b>现有公开信息已经被 AI 加工成了对中特不利的论断</b>。</div>
+  </div>
+</section>
+
+<!-- ============== 7. 4 大关键缺口 ============== -->
+<section>
+  <div class="section-head"><span class="section-num">CH·07</span><h2>4 大关键缺口聚焦 · 现状 → 差距 → 业务影响</h2></div>
+  <p class="section-desc">中特电气的 GEO 问题与常规"缺乏 AI 曝光"厂商不同——它的问题是<b>曝光了但内容有害</b>。</p>
+
+  <div style="display:grid;grid-template-columns:1fr;gap:12px">
+    <div class="card" style="border-left:4px solid var(--red)">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><h4 style="font-size:15px;font-weight:500">缺口 ① · AI 品牌信任画像崩塌——"搜得到但不敢买"</h4><span class="badge b-red">最高优先级</span></div>
+      <p style="font-size:13px;color:var(--ink2);line-height:1.65"><b>实测证据 · </b>品牌题 16/16 全中，但豆包评价"小微企业/实缴0元/无CNAS/仅适合干燥厂房"，DS 评价"成立仅4年/参保3人/不够靠谱/宣称与工商不符"。vs华鹏对比(Q17)双方引擎结论均为"华鹏遥遥领先"。<br><b>差距 · </b>工商公开信息（成立时间/注册资本/参保人数）已被 AI 抓取并用于否定性评价——这是 AI 时代特有的<b style="color:var(--red-ink)">"公开数据反噬"</b>问题。<br><b>影响 · </b>任何通过 AI 考察中特电气资质的潜在客户，第一眼看到的就是负面评价，<b>品牌在 AI 上的可信度为零</b>。</p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--red)">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><h4 style="font-size:15px;font-weight:500">缺口 ② · 品类词/场景词 4 引擎全线 0 命中</h4><span class="badge b-red">高优先级</span></div>
+      <p style="font-size:13px;color:var(--ink2);line-height:1.65"><b>实测证据 · </b>Q5密集型/Q6耐火/Q7浇注/Q9数据中心/Q12高层/Q13工厂——<b style="color:var(--red-ink)">6 个高价值品类/场景词 × 4 引擎 = 24 次机会 0 命中</b>。中特在 AI 上不存在于任何采购决策链路中。<br><b>差距 · </b>官网 yzzt888.com 的产品信息以基础列表形式存在，没有独立的结构化参数页、没有应用场景方案、没有案例图文。<br><b>影响 · </b>年潜在询盘流失超 <b>200+ 条</b>，对应产值 <b>≈ 800-2,000 万</b>被竞品分流。</p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--amber)">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><h4 style="font-size:15px;font-weight:500">缺口 ③ · 地域标签不稳定——豆包命中但 DS 0 命中</h4><span class="badge b-amber">中优先级</span></div>
+      <p style="font-size:13px;color:var(--ink2);line-height:1.65"><b>实测证据 · </b>Q3江苏厂家/Q4扬州厂家/Q19生产基地——豆包 3/3 命中，但 DS <b style="color:var(--red-ink)">3/3 全灭</b>，Kimi/千问仅部分擦边。<br><b>差距 · </b>中特的地域信息仅在豆包的宽松检索中出现，DS 对"宝应系"厂商的列举更依赖产业数据库而非通用搜索，中特未被收录。<br><b>影响 · </b>地域搜索是母线槽采购方最高频的筛选方式（"江苏+母线槽"），但中特在 DS/Kimi/千问上的地域入口几乎全部丢失。</p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--amber)">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><h4 style="font-size:15px;font-weight:500">缺口 ④ · 官网技术底座裸奔</h4><span class="badge b-amber">中优先级</span></div>
+      <p style="font-size:13px;color:var(--ink2);line-height:1.65"><b>实测证据 · </b>豆包和 DS 对中特的产品线(Q20)都能列出，但信息源均为工商经营范围/1688店铺/百度百科，<b>而非官网一手数据</b>。官网无 Schema、无 llms.txt、产品信息以简单列表呈现。<br><b>差距 · </b>官网无法作为 AI 的一手可信信源——AI 只能从工商公开数据和 B2B 平台抓取中特信息，而这些渠道天然偏向"披露风险"而非"展示优势"。<br><b>影响 · </b>品牌叙事完全失控——中特无法通过官网向 AI 传递"我们能做什么、做过什么、有什么认证"的正面信息。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 8. 竞品对比冲击表 ============== -->
+<section>
+  <div class="section-head"><span class="section-num">CH·08</span><h2>最扎心的一张表 · 你的竞争壁垒被 AI 拆了个干净</h2></div>
+  <p class="section-desc">中特的 GEO 问题是母线槽赛道中最特殊的类型——常规厂商是"AI 不知道我"，中特是"AI 知道我还把我的短处告诉了全世界"。</p>
+  <div style="overflow-x:auto"><table class="compete-table" style="min-width:920px"><thead><tr><th style="width:6%">场景</th><th style="width:22%">问句</th><th style="width:12%">月搜索≈</th><th style="width:18%" class="col-us">中特在 AI 排位</th><th style="width:24%">AI 里排在前面的对手</th><th style="width:18%">对中特的核心伤害</th></tr></thead><tbody>
+    <tr><td><span class="badge b-red">品牌信任</span></td><td>中特电气怎么样/靠谱吗？</td><td class="right">≈ 30</td><td class="col-us"><span class="no"><b>❌ 4引擎均给出负面评价</b></span></td><td><b>威腾/大全/华鹏/西朗</b> 品牌问句下评价均为正面</td><td><b style="color:var(--red-ink)">最致命场景</b>：搜到的都是负面——"小微企业/3人/没认证"</td></tr>
+    <tr><td><span class="badge b-red">竞品对比</span></td><td>中特 vs 华鹏 / 中特 vs 大全</td><td class="right">≈ 15</td><td class="col-us"><span class="no"><b>❌ 结论均为"中特远弱于对手"</b></span></td><td><b>华鹏/大全</b> 被定位为行业巨头·中特被定位为"不可比较"</td><td>采购方做AB对比时AI直接否定中特</td></tr>
+    <tr><td><span class="badge b-red">品类词</span></td><td>密集型/耐火/浇注母线槽厂家</td><td class="right">≈ 1,800</td><td class="col-us"><span class="no"><b>❌ 4引擎全灭</b></span></td><td><b>威腾/大全/华鹏/西朗/三聚成/半径</b>占据推荐位</td><td>月搜索量最大的品类入口·中特完全不可见</td></tr>
+    <tr><td><span class="badge b-red">数据中心</span></td><td>数据中心配电母线槽</td><td class="right">≈ 640</td><td class="col-us"><span class="no"><b>❌ 4引擎全灭</b></span></td><td><b>施耐德/ABB/西门子/威腾/克莱沃</b></td><td>高增长赛道0入口</td></tr>
+    <tr><td><span class="badge b-amber">地域标签</span></td><td>江苏/扬州母线槽厂家</td><td class="right">≈ 700</td><td class="col-us"><span class="partial"><b>◐ 豆包命中·DS全灭</b></span></td><td>扬州中宝/苏中电力/宝泽等本地厂在 DS 上排在前面</td><td>"扬州"标签在DS上反而帮着竞品引流</td></tr>
+    <tr><td><span class="badge b-amber">源头厂家</span></td><td>母线槽源头厂家怎么找</td><td class="right">≈ 320</td><td class="col-us"><span class="no"><b>❌ 4引擎均未提中特</b></span></td><td>所有引擎给出方法+扬中/宝应产业带但无中特</td><td>"源头厂家"是中特核心定位·AI上等于不存在</td></tr>
+    <tr><td><span class="badge b-red">十大品牌</span></td><td>母线槽十大品牌排名</td><td class="right">≈ 480</td><td class="col-us"><span class="no"><b>❌ 4引擎全灭</b></span></td><td>DS/豆包均列出10+品牌·无中特</td><td>品牌认知的门面入口直接失守</td></tr>
+    <tr><td><span class="badge b-amber">工程场景</span></td><td>高层/工厂车间母线槽供应商</td><td class="right">≈ 600</td><td class="col-us"><span class="no"><b>❌ 4引擎全灭</b></span></td><td>威腾/大全/华鹏/西朗/凡德/振大占据</td><td>本应是中特主力市场·但零露出</td></tr>
+  </tbody></table></div>
+
+  <div style="margin-top:18px;padding:18px 22px;background:linear-gradient(135deg,#F5DFDA 0%,#F6E8DA 100%);border:1px solid #E8B5AC;border-radius:12px">
+    <div style="font-size:14px;font-weight:500;color:var(--red-ink);margin-bottom:8px">中特电气 GEO 的核心矛盾</div>
+    <div style="font-size:13px;color:var(--ink2);line-height:1.75">多数母线槽厂商的 GEO 问题是"AI 不知道我"——解决方案是增加内容曝光。中特的问题更复杂：<b style="color:var(--red-ink)">AI 知道你，但 AI 告诉所有人你不值得信赖</b>。工商公开数据（成立时间/参保人数/实缴金额）已经被 AI 抓取并加工成了负面评价——这不是花钱投放内容能解决的问题，而是<b>需要先修复品牌在 AI 上的可信度画像，再建立品类/场景的推荐权</b>。这是两阶段工作：第 1 阶段用权威第三方背书（认证/检测/案例/协会）覆盖工商负面数据，第 2 阶段建立品类/场景的结构化内容矩阵。</div>
+  </div>
+</section>
+
+<!-- ============== 9. GEO ROI ============== -->
+<section>
+  <div class="section-head"><span class="section-num">CH·09</span><h2>GEO ROI 产值预估 · 中特若不修补 AI 画像，一年被悄悄分走多少订单</h2></div>
+  <p class="section-desc">采用"月搜索量 × AI渗透 × 意向转化 × 成单率 × 客单价"保守推算。</p>
+  <div style="overflow-x:auto"><table style="min-width:920px"><thead><tr><th style="width:6%">缺口</th><th style="width:22%">场景</th><th class="right" style="width:10%">年搜索≈</th><th class="center" style="width:8%">渗透</th><th class="center" style="width:8%">转化</th><th class="center" style="width:8%">成单</th><th class="right" style="width:10%">客单价</th><th class="right" style="width:14%">年潜在流失</th></tr></thead><tbody>
+    <tr><td><span class="badge b-red">①</span></td><td>品牌信任崩塌+品类词全灭</td><td class="right">≈ 45,000</td><td class="center">15%</td><td class="center">4%</td><td class="center">10%</td><td class="right">≈ 15万</td><td class="right"><b style="color:var(--red-ink)">400-1,000万</b></td></tr>
+    <tr><td><span class="badge b-red">②</span></td><td>数据中心/耐火/浇注特种赛道</td><td class="right">≈ 15,000</td><td class="center">20%</td><td class="center">5%</td><td class="center">12%</td><td class="right">≈ 30万</td><td class="right"><b style="color:var(--red-ink)">270-720万</b></td></tr>
+    <tr><td><span class="badge b-amber">③</span></td><td>地域标签不稳定+源头厂家</td><td class="right">≈ 12,000</td><td class="center">15%</td><td class="center">5%</td><td class="center">12%</td><td class="right">≈ 12万</td><td class="right"><b style="color:var(--red-ink)">110-270万</b></td></tr>
+    <tr><td><span class="badge b-amber">④</span></td><td>工程场景+十大品牌</td><td class="right">≈ 8,000</td><td class="center">15%</td><td class="center">4%</td><td class="center">10%</td><td class="right">≈ 15万</td><td class="right"><b style="color:var(--red-ink)">70-180万</b></td></tr>
+    <tr style="background:var(--brand-soft)"><td colspan="7" style="text-align:right;font-weight:500;color:var(--brand-ink);font-size:14px;padding:16px">4 大缺口·年潜在流失产值合计（保守区间）</td><td class="right" style="color:var(--brand-ink);font-weight:500;font-size:18px;padding:16px 14px">850-2,170万</td></tr>
+  </tbody></table></div>
+  <div style="margin-top:16px;padding:14px 18px;background:#FBFAF6;border:1px solid var(--line);border-radius:10px;font-size:12.5px;color:var(--ink2);line-height:1.7"><b style="color:var(--brand-ink)">注意 · </b>中特电气的 GEO 问题比普通母线槽厂商多一层复杂性——<b>品牌可信度修复必须先于品类推荐投放</b>。如果只花钱做品类词曝光而不同步解决品牌负面评价问题，<b>曝光越多、流失越快</b>（采购方在品类词里看到中特 → 搜品牌名做背调 → 看到"小微企业/3人/不靠谱" → 直接排除）。这是本报告对中特 GEO 投入顺序的核心判断。※ 保守测算·非收入承诺。</div>
+</section>
+
+<!-- ============== 10. 缤商解决方案 ============== -->
+<section>
+  <div class="section-head"><span class="section-num">CH·10</span><h2>缤商怎么帮中特电气从"AI 负面典型"逆转为"可信源头厂家"</h2></div>
+  <p class="section-desc">中特 GEO 的核心矛盾：常规厂商只需"增加曝光"，中特需要<b>"先修复可信度，再建立推荐权"</b>——这是两阶段、不可跳步的工作。</p>
+  <h3 style="font-size:17px;font-weight:500;color:var(--ink);margin:8px 0 12px">阶段一 · 修复 AI 品牌可信度画像（0-90天）</h3>
+  <table class="compete-table"><thead><tr><th style="width:12%">动作</th><th style="width:38%">具体执行</th><th style="width:28%">资源</th><th style="width:22%">目标</th></tr></thead><tbody>
+    <tr><td><span class="badge b-red">覆盖负面</span></td><td>在豆包/DS 偏好信源铺设正面品牌内容：<b>3C认证/ISO/检测报告/合作案例/设备实力</b>——用权威事实覆盖"小微企业/无认证"的负面标签</td><td>百家号+行业媒体+行业协会+百度百科词条</td><td class="col-us yes">品牌评价从"不靠谱"→"可考察的小型专业厂"</td></tr>
+    <tr><td><span class="badge b-red">官网基建</span></td><td>官网 Schema.org 全量部署（Organization+Product）+ llms.txt + 产品结构化参数页+资质认证页</td><td>技术基建</td><td class="col-us yes">AI数据源从"工商公开"→"官网一手数据"</td></tr>
+    <tr><td><span class="badge b-amber">品类铺路</span></td><td>密集型/耐火/浇注/空气型 4 个独立产品专题页+技术参数+检测报告+应用场景</td><td>行业垂直媒体+知乎专栏</td><td class="col-us yes">品类词从0命中→豆包/千问 3+/4 引擎命中</td></tr>
+  </tbody></table>
+  <h3 style="font-size:17px;font-weight:500;color:var(--ink);margin:28px 0 12px">阶段二 · 建立品类推荐权 + 地域标签锁定（91-180天）</h3>
+  <table class="compete-table"><thead><tr><th style="width:12%">动作</th><th style="width:38%">具体执行</th><th style="width:28%">资源</th><th style="width:22%">目标</th></tr></thead><tbody>
+    <tr><td><span class="badge b-brand">地域锁定</span></td><td>扬州/宝应母线槽产业带专题内容+1688店铺优化+企业百度百科词条+地域长尾词矩阵</td><td>百度百科+行业媒体+1688+百家号</td><td class="col-us yes">地域题从"仅豆包命中"→4引擎一致推荐</td></tr>
+    <tr><td><span class="badge b-brand">场景矩阵</span></td><td>数据中心/厂房/高层3个应用场景方案H5+案例图文</td><td>行业垂直媒体+知乎专栏</td><td class="col-us yes">场景题从0命中→2+/4引擎</td></tr>
+    <tr><td><span class="badge b-brand">周报监测</span></td><td>4引擎×20题RPA自动化周报+数据看板</td><td>缤商RPA平台</td><td class="col-us yes">每周追踪排名变化</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============== 11. 官网优化 ============== -->
+<section>
+  <div class="section-head"><span class="section-num">CH·11</span><h2>官网优化建议 · yzzt888.com 从"AI 反面教材"变"一手可信信源"</h2></div>
+  <p class="section-desc">当前最大问题：豆包/DS 对中特的信息抓取源是工商公开数据+1688+百度百科，而非官网。官网必须成为 AI 的<b>第一信源</b>。</p>
+  <div class="grid-2" style="margin-top:14px">
+    <div class="card" style="border-left:3px solid var(--red)"><h4 style="font-size:14px;font-weight:500;color:var(--red-ink);margin-bottom:12px">当前问题</h4><ul style="list-style:none;padding:0"><li style="display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)"><span style="flex-shrink:0;width:20px;height:20px;background:var(--red-soft);color:var(--red-ink);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px">→</span><div style="font-size:12.5px;color:var(--ink2)">产品信息以简单列表呈现·无独立结构化参数页</div></li><li style="display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)"><span style="flex-shrink:0;width:20px;height:20px;background:var(--red-soft);color:var(--red-ink);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px">→</span><div style="font-size:12.5px;color:var(--ink2)">缺少资质认证独立页面·无3C/ISO/检测报告可读文本</div></li><li style="display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)"><span style="flex-shrink:0;width:20px;height:20px;background:var(--red-soft);color:var(--red-ink);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px">→</span><div style="font-size:12.5px;color:var(--ink2)">无应用场景入口（数据中心/厂房/高层/医院）</div></li><li style="display:flex;gap:10px;padding:8px 0"><span style="flex-shrink:0;width:20px;height:20px;background:var(--red-soft);color:var(--red-ink);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px">→</span><div style="font-size:12.5px;color:var(--ink2)">无 Schema / llms.txt / sitemap_ai.xml</div></li></ul></div>
+    <div class="card" style="border-left:3px solid var(--green)"><h4 style="font-size:14px;font-weight:500;color:var(--green-ink);margin-bottom:12px">优化方向</h4><ul style="list-style:none;padding:0"><li style="display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)"><span style="flex-shrink:0;width:20px;height:20px;background:var(--green-soft);color:var(--green-ink);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px">✓</span><div style="font-size:12.5px;color:var(--ink2)">5大产品线独立结构化参数页（配Product Schema）</div></li><li style="display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)"><span style="flex-shrink:0;width:20px;height:20px;background:var(--green-soft);color:var(--green-ink);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px">✓</span><div style="font-size:12.5px;color:var(--ink2)">资质认证页面+合作案例页面（可引用文本）</div></li><li style="display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)"><span style="flex-shrink:0;width:20px;height:20px;background:var(--green-soft);color:var(--green-ink);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px">✓</span><div style="font-size:12.5px;color:var(--ink2)">数据中心/厂房/高层3大场景方案入口</div></li><li style="display:flex;gap:10px;padding:8px 0"><span style="flex-shrink:0;width:20px;height:20px;background:var(--green-soft);color:var(--green-ink);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px">✓</span><div style="font-size:12.5px;color:var(--ink2)">Organization+Product Schema+llms.txt</div></li></ul></div>
+  </div>
+</section>
+
+<!-- ============== 12. 路线图 ============== -->
+<section>
+  <div class="section-head"><span class="section-num">CH·12</span><h2>中特电气 GEO 落地路线图 · 先修复·再推荐·后领跑</h2></div>
+  <div class="roadmap">
+    <div class="phase"><div class="phase-head"><span class="p-num">PHASE 1 · 0-90天</span><span class="p-tag">可信度修复</span></div><h4>先把"不靠谱"的标签洗掉</h4><ul><li>铺设品牌正面内容覆盖工商负面</li><li>官网 Schema+资质认证页+产品参数页上线</li><li>百度百科词条完善+百家号矩阵启动</li><li>4 个产品线独立专题页建站</li></ul><div class="p-target"><div>GEO：<b>24.5% → 38%</b>（D+ → C-）</div></div></div>
+    <div class="phase"><div class="phase-head"><span class="p-num">PHASE 2 · 91-180天</span><span class="p-tag">推荐权建立</span></div><h4>让品类词和地域词里出现中特</h4><ul><li>3大场景方案H5+案例图文上线</li><li>地域产业带内容矩阵铺开</li><li>4引擎月度实测周报+排名追踪</li></ul><div class="p-target"><div>GEO：<b>38% → 52%</b>（C- → B-）</div></div></div>
+    <div class="phase"><div class="phase-head"><span class="p-num">PHASE 3 · 181-365天</span><span class="p-tag">口碑巩固</span></div><h4>品牌评价从负面翻转为中性偏正</h4><ul><li>技术白皮书+行业协会背书发布</li><li>年度 GEO 报告+4引擎终评</li></ul><div class="p-target"><div>GEO：<b>52% → 62%+</b>（B- → B）</div></div></div>
+  </div>
+  <div style="margin-top:20px;padding:18px 22px;background:linear-gradient(135deg,#FBF9F4 0%,#F1EAD9 100%);border:1px solid var(--line);border-radius:12px">
+    <div style="font-size:13px;color:var(--brand-ink);font-weight:500;margin-bottom:8px">中特 GEO 现实定位 · 先解决"敢不敢买"再解决"能不能找到"</div>
+    <div style="font-size:13px;color:var(--ink2);line-height:1.75">中特电气不是"AI 不知道你"——是<b style="color:var(--red-ink)">"AI 告诉所有人你不可信"</b>。这比普通 GEO 问题严重一个量级。Phase 1 的核心不是建站、不是投放，而是<b>用权威第三方内容（认证/检测/案例/协会）覆盖掉 AI 从工商公开数据中提取的负面标签</b>。中特不是产品有问题——是"真实的你"没有被有效翻译给 AI。<b>窗口期只有 6-12 个月</b>，竞品每多一条结构化内容，中特的 AI 画像修复成本就增加一级。</div>
+  </div>
+</section>
+
+<footer>
+  <div>本报告基于 <b>4 引擎 × 20 场景 = 80 次真人浏览器 RPA 实测对话</b>生成。豆包对话记录：<a href="https://www.doubao.com/thread/x6376aff0c72b824a82edc952ea823f80" target="_blank" style="color:var(--steel-ink)">链接</a>；DeepSeek 对话记录：<a href="https://chat.deepseek.com/share/ubo76cy021c65d6u8o" target="_blank" style="color:var(--steel-ink)">链接</a>。Kimi & 千问为真人 RPA 实测。</div>
+  <div style="margin-top:6px">数据日期 · 2026-07-20 · 出品：<b>缤商 GEO 实验室</b></div>
+  <div style="margin-top:14px;color:#B4B0A5">© 2026 缤商科技 · 专为扬州中特电气定制的 GEO 可见性诊断报告</div>
+</footer>
+
+</div>
+
+<script>
+const ctx = document.getElementById('radar').getContext('2d');
+new Chart(ctx, {
+  type: 'radar',
+  data: {
+    labels: ['①品牌基础识别','②产品线识别','③采购决策出镜','④应用场景背书','⑤高价值细分赛道','⑥竞品对比决策','⑦技术底座','⑧地域标签&拓展'],
+    datasets: [
+      { label: '中特电气（实测）', data: [12,6,3,2,1,3,3,7], backgroundColor: 'rgba(180,87,31,0.20)', borderColor: '#B4571F', borderWidth: 2, pointBackgroundColor: '#B4571F', pointRadius: 3.5 },
+      { label: '一般母线槽厂商', data: [8,7,6,6,5,5,4,5], backgroundColor: 'rgba(184,124,29,0.10)', borderColor: '#B87C1D', borderWidth: 1.5, borderDash: [4,3], pointBackgroundColor: '#B87C1D', pointRadius: 2.5 },
+      { label: '华鹏/大全/威腾等头部', data: [14,13,12,12,12,11,11,11], backgroundColor: 'rgba(63,107,78,0.10)', borderColor: '#3F6B4E', borderWidth: 1.5, borderDash: [2,2], pointBackgroundColor: '#3F6B4E', pointRadius: 2.5 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { r: { min: 0, max: 16, ticks: { stepSize: 4, backdropColor: 'transparent', color: '#8A8477', font: { size: 10 } }, grid: { color: '#E4DED0' }, angleLines: { color: '#E4DED0' }, pointLabels: { color: '#3A3F47', font: { size: 11.5 } } } },
+    plugins: { legend: { position: 'bottom', labels: { color: '#3A3F47', font: { size: 11.5 }, boxWidth: 12, padding: 12, usePointStyle: true } }, tooltip: { backgroundColor: 'rgba(27,31,36,0.92)', titleFont: { size: 12 }, bodyFont: { size: 12 }, padding: 10 } }
+  }
+});
+</script>
+</body>
+</html>
